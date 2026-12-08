@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | CartCraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">CartCraft</a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+<main>
+  <h1>Your cart</h1>
+  <p id="cart-empty" hidden>Your cart is empty. <a href="products.html">Browse products</a> to add something.</p>
+  <p id="order-ok" role="status" hidden></p>
+  <div id="cart-wrap" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody id="cart-body"></tbody>
+      </table>
+    </div>
+    <p class="total">Total: <strong id="total">&#8377;0</strong></p>
+    <h2>Delivery details</h2>
+    <form id="checkout-form" novalidate>
+      <label for="c-name">Full name</label>
+      <input id="c-name" type="text" autocomplete="name">
+      <small class="err" id="c-name-err"></small>
+      <label for="c-email">Email</label>
+      <input id="c-email" type="email" autocomplete="email">
+      <small class="err" id="c-email-err"></small>
+      <label for="c-address">Delivery address</label>
+      <textarea id="c-address" rows="3" autocomplete="street-address"></textarea>
+      <small class="err" id="c-address-err"></small>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+  </div>
+</main>
+<footer class="site-footer"><p>CartCraft &ndash; a demo store. Provisioned with Terraform, deployed with Ansible, monitored by Nagios.</p></footer>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+- name: Deploy website and Nagios monitoring config
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    web_container: website
+    nagios_container: nagios
+    site_dir: "{{ playbook_dir }}/../website/."
+
+  tasks:
+    - name: Copy website files into the Nginx container
+      ansible.builtin.command: "docker cp {{ site_dir }} {{ web_container }}:/usr/share/nginx/html/"
+      changed_when: true
+      tags: web
+
+    - name: Copy Nagios host and service definitions
+      ansible.builtin.command: "docker cp {{ playbook_dir }}/files/website.cfg {{ nagios_container }}:/opt/nagios/etc/conf.d/website.cfg"
+      changed_when: true
+      notify: Restart Nagios
+      tags: monitoring
+
+    - name: Check that the website answers on port 8090
+      ansible.builtin.uri:
+        url: http://localhost:8090
+        status_code: 200
+      tags: verify
+
+  handlers:
+    - name: Restart Nagios
+      ansible.builtin.command: "docker restart {{ nagios_container }}"

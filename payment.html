@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment | CartCraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="gw-body">
+<div class="gw-shell">
+  <aside class="gw-side">
+    <p class="gw-merchant">CartCraft</p>
+    <p class="gw-label">Order <span id="g-order"></span></p>
+    <h1 id="g-amount"></h1>
+    <ul id="g-items"></ul>
+    <p class="gw-note">Questions about your order? <a href="contact.html">Contact support</a>.</p>
+  </aside>
+  <section class="gw-main">
+    <h2>Choose a payment method</h2>
+    <div class="gw-tabs">
+      <button type="button" class="gw-tab active" data-tab="upi">UPI</button>
+      <button type="button" class="gw-tab" data-tab="card">Card</button>
+      <button type="button" class="gw-tab" data-tab="bank">Netbanking</button>
+      <button type="button" class="gw-tab" data-tab="cod">Cash on Delivery</button>
+    </div>
+    <form id="pay-form" novalidate>
+      <div class="gw-pane" id="pane-upi">
+        <label for="upi">UPI ID</label>
+        <input id="upi" type="text" placeholder="name@bank" autocomplete="off">
+        <small class="err" id="upi-err"></small>
+      </div>
+      <div class="gw-pane" id="pane-card" hidden>
+        <label for="cardno">Card number</label>
+        <input id="cardno" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="off">
+        <small class="err" id="cardno-err"></small>
+        <div class="gw-row">
+          <div>
+            <label for="exp">Expiry (MM/YY)</label>
+            <input id="exp" type="text" placeholder="08/29" maxlength="5" autocomplete="off">
+            <small class="err" id="exp-err"></small>
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input id="cvv" type="password" inputmode="numeric" placeholder="123" maxlength="3" autocomplete="off">
+            <small class="err" id="cvv-err"></small>
+          </div>
+        </div>
+        <label for="holder">Name on card</label>
+        <input id="holder" type="text" autocomplete="off">
+        <small class="err" id="holder-err"></small>
+      </div>
+      <div class="gw-pane" id="pane-bank" hidden>
+        <label for="bank">Select your bank</label>
+        <select id="bank">
+          <option value="">Choose a bank</option>
+          <option>State Bank of India</option>
+          <option>HDFC Bank</option>
+          <option>ICICI Bank</option>
+          <option>Axis Bank</option>
+          <option>Punjab National Bank</option>
+        </select>
+        <small class="err" id="bank-err"></small>
+      </div>
+      <div class="gw-pane" id="pane-cod" hidden>
+        <p><strong>Pay when your order arrives.</strong></p>
+        <p>Keep the exact amount ready in cash for the delivery partner. There is no extra charge for Cash on Delivery in this demo.</p>
+      </div>
+      <button class="btn gw-pay" id="pay-btn" type="submit">Pay now</button>
+    </form>
+    <p id="g-status" role="status"></p>
+    <p><a href="cart.html">Cancel and return to cart</a></p>
+  </section>
+</div>
+<script src="js/pay.js"></script>
+</body>
+</html>

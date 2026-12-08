@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | CartCraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">CartCraft</a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+<main>
+  <section class="narrow">
+    <h1>Contact support</h1>
+    <p>Questions about an order? Send us a message and we will reply within two working days.</p>
+    <form id="contact-form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" type="text" autocomplete="name">
+      <small class="err" id="name-err"></small>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email">
+      <small class="err" id="email-err"></small>
+      <label for="msg">Message</label>
+      <textarea id="msg" rows="5"></textarea>
+      <small class="err" id="msg-err"></small>
+      <button class="btn" type="submit">Send message</button>
+      <p id="form-ok" role="status" hidden>Message sent. (Demo only: nothing leaves your browser.)</p>
+    </form>
+  </section>
+</main>
+<footer class="site-footer"><p>CartCraft &ndash; a demo store. Provisioned with Terraform, deployed with Ansible, monitored by Nagios.</p></footer>
+<script src="js/script.js"></script>
+</body>
+</html>

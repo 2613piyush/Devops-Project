@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | CartCraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">CartCraft</a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+<main>
+  <h1>All products</h1>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+    <select id="category" aria-label="Filter by category">
+      <option value="">All categories</option>
+    </select>
+  </div>
+  <section class="product-grid" id="product-grid"></section>
+  <p id="no-results" hidden>No products match your search. Clear the search box or choose another category.</p>
+</main>
+<footer class="site-footer"><p>CartCraft &ndash; a demo store. Provisioned with Terraform, deployed with Ansible, monitored by Nagios.</p></footer>
+<script src="js/script.js"></script>
+</body>
+</html>

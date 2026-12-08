@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | CartCraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">CartCraft</a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+<main class="wide">
+  <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Featured offers">
+    <div class="slides">
+      <div class="slide s1">
+        <span class="spons">Sponsored &ndash; SoundWave</span>
+        <h2>SoundWave Audio Fest</h2>
+        <p>Earbuds, speakers and headphones, up to 38% off.</p>
+        <a class="btn light" href="products.html?cat=Audio">Shop audio deals</a>
+      </div>
+      <div class="slide s2">
+        <span class="spons">Sponsored &ndash; TrailPack</span>
+        <h2>TrailPack Carry Sale</h2>
+        <p>Backpacks, duffels and sling bags from &#8377;999.</p>
+        <a class="btn light" href="products.html?cat=Bags">Shop bags</a>
+      </div>
+      <div class="slide s3">
+        <span class="spons">Sponsored &ndash; VoltCore</span>
+        <h2>VoltCore Power Days</h2>
+        <p>Power banks and USB-C hubs, up to 36% off.</p>
+        <a class="btn light" href="products.html?cat=Electronics">Shop electronics</a>
+      </div>
+    </div>
+    <button class="car-btn prev" type="button" aria-label="Previous banner">&#8249;</button>
+    <button class="car-btn next" type="button" aria-label="Next banner">&#8250;</button>
+    <div class="dots"></div>
+  </section>
+
+  <section>
+    <h2>Shop by category</h2>
+    <div class="tiles">
+      <a class="tile" href="products.html?cat=Audio"><span>🎧</span>Audio</a>
+      <a class="tile" href="products.html?cat=Bags"><span>🎒</span>Bags</a>
+      <a class="tile" href="products.html?cat=Desk"><span>⌨️</span>Desk</a>
+      <a class="tile" href="products.html?cat=Electronics"><span>🔌</span>Electronics</a>
+      <a class="tile" href="products.html?cat=Fitness"><span>🏋️</span>Fitness</a>
+      <a class="tile" href="products.html?cat=Lifestyle"><span>☕</span>Lifestyle</a>
+      <a class="tile" href="products.html?cat=Wearables"><span>⌚</span>Wearables</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Deals of the day</h2>
+      <p>Ends in <strong id="deal-timer">--:--:--</strong></p>
+    </div>
+    <div class="product-grid" id="deals"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Sponsored products</h2>
+      <p class="muted">Promoted by our partner brands</p>
+    </div>
+    <div class="product-grid" id="sponsored"></div>
+  </section>
+
+  <section>
+    <h2>Featured brands</h2>
+    <div class="brands">
+      <span>SoundWave</span><span>TrailPack</span><span>VoltCore</span><span>DeskLabs</span><span>FitNest</span><span>BrewCo</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Best sellers</h2>
+      <a href="products.html">See all products</a>
+    </div>
+    <div class="product-grid" id="bestsellers"></div>
+  </section>
+</main>
+<footer class="site-footer"><p>CartCraft &ndash; a demo store. Sponsor names are fictional. Provisioned with Terraform, deployed with Ansible, monitored by Nagios.</p></footer>
+<script src="js/script.js"></script>
+</body>
+</html>

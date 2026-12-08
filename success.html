@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order confirmed | CartCraft</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">CartCraft</a>
+  <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+<main>
+  <section class="narrow" id="receipt">
+    <h1>Payment successful</h1>
+    <p id="s-msg"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+        <tbody id="s-items"></tbody>
+      </table>
+    </div>
+    <p class="total">Paid: <strong id="s-total"></strong></p>
+    <p id="s-pay">Payment method: <span id="s-method"></span><br>
+       Transaction ID: <span id="s-txn"></span><br>
+       Paid on: <span id="s-time"></span></p>
+    <h2>Delivering to</h2>
+    <p id="s-address"></p>
+    <a class="btn" href="products.html">Continue shopping</a>
+  </section>
+</main>
+<footer class="site-footer"><p>CartCraft &ndash; a demo store. Provisioned with Terraform, deployed with Ansible, monitored by Nagios.</p></footer>
+<script src="js/script.js"></script>
+<script src="js/success.js"></script>
+</body>
+</html>
